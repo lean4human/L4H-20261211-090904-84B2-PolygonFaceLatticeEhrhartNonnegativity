@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_n$ be a convex $n$-gon and let $\\mathcal L(P_n)$ be its face lattice ordered by inclusion. It consists of the empty face, the $n$ vertices, the $n$ edges and the whole polygon. Number the vertices cyclically, with edge $i$ joining vertices $i$ and $i+1$ modulo $n$.",
+      "id": "polygon-faces-and-cyclic-incidence",
+      "lean_fragment": "def PolygonFaceEhrhart.nextIndex {n : ℕ} (i : Fin n) : Fin n :=\n  ⟨(i.val + 1) % n, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n\nabbrev PolygonFaceEhrhart.Labeling (n t : ℕ) :=\n  Fin (t + 1) × Fin (t + 1) × (Fin n → Fin (t + 1)) × (Fin n → Fin (t + 1))\n\n/-- The four entries label the empty face, whole polygon, vertices, and edges. -/\ndef PolygonFaceEhrhart.IsWeakLabeling {n t : ℕ}\n    (labels : PolygonFaceEhrhart.Labeling n t) : Prop :=\n  let emptyFace := labels.1\n  let wholeFace := labels.2.1\n  let vertex := labels.2.2.1\n  let edge := labels.2.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order polytope $\\mathcal O(\\mathcal L(P_n))$ consists of the coordinate vectors $x\\in[0,1]^{\\mathcal L(P_n)}$ satisfying $x_F\\le x_G$ whenever $F\\subseteq G$.",
+      "id": "order-polytope-inequalities",
+      "lean_fragment": "def PolygonFaceEhrhart.IsWeakLabeling {n t : ℕ}\n    (labels : PolygonFaceEhrhart.Labeling n t) : Prop :=\n  let emptyFace := labels.1\n  let wholeFace := labels.2.1\n  let vertex := labels.2.2.1\n  let edge := labels.2.2.2\n  emptyFace ≤ wholeFace ∧\n    ∀ i : Fin n,\n      emptyFace ≤ vertex i ∧ vertex i ≤ edge i ∧\n        vertex (PolygonFaceEhrhart.nextIndex i) ≤ edge i ∧ edge i ≤ wholeFace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $t\\ge 0$, the ordinary Ehrhart polynomial satisfies\n$$\nE_n(t)=\\bigl|t\\mathcal O(\\mathcal L(P_n))\\cap\\mathbb Z^{\\mathcal L(P_n)}\\bigr|\n      =\\Omega_{\\mathcal L(P_n)}(t+1).\n$$\nHere $\\Omega_Q(m)$ counts weakly order-preserving maps from $Q$ to $\\{1,\\ldots,m\\}$. Equivalently, $E_n(t)$ counts weakly order-preserving labelings of all faces by $\\{0,\\ldots,t\\}$.",
+      "id": "ehrhart-count-and-order-shift",
+      "lean_fragment": "/-- Integer points in the dilated order polytope are weak face labelings. -/\nnoncomputable def PolygonFaceEhrhart.latticePointCount (n t : ℕ) : ℕ :=\n  Nat.card {labels : PolygonFaceEhrhart.Labeling n t //\n    PolygonFaceEhrhart.IsWeakLabeling (n := n) (t := t) labels}\n\ndef PolygonFaceEhrhart.IsEhrhartPolynomial (n : ℕ) (p : Polynomial ℚ) : Prop :=\n  ∀ t : ℕ, p.eval (t : ℚ) = (PolygonFaceEhrhart.latticePointCount n t : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 3$, does the order polytope of the full face lattice of a convex $n$-gon have a nonnegative Ehrhart polynomial? Equivalently, writing $E_n(t)$ for its ordinary Ehrhart polynomial, is $[t^j]E_n(t)\\ge 0$ for every $n\\ge 3$ and every integer $j\\ge 0$?",
+      "id": "universal-coefficient-nonnegativity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ p : Polynomial ℚ, PolygonFaceEhrhart.IsEhrhartPolynomial n p →\n    ∀ j : ℕ, 0 ≤ p.coeff j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b298c5aaea49df640fc41b44ef7ed42836c8a44f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses lattice points as weakly order-preserving labels on all polygon faces and asks whether all coefficients of their counting polynomial in the dilation parameter are nonnegative.",
+      "credit": "Teemu Lundström and Leonardo Saud Maia Leite posed the question in Order Polytopes of Crown Posets. Richard P. Stanley established the relation between the order and Ehrhart polynomials. The TrureTuring research note gives the written thirteen-gon counterexample.",
+      "motivation": "The vertex and edge crown has an Ehrhart polynomial with nonnegative coefficients. Adding the empty face and the whole polygon makes it possible to ask how the two extra order coordinates affect those signs.",
+      "statement": "For every integer $n\\ge 3$, does the order polytope of the full face lattice of a convex $n$-gon have a nonnegative Ehrhart polynomial? Equivalently, writing $E_n(t)$ for its ordinary Ehrhart polynomial, is $[t^j]E_n(t)\\ge 0$ for every $n\\ge 3$ and every integer $j\\ge 0$?",
+      "title": "Ehrhart Nonnegativity for Order Polytopes of Polygon Face Lattices"
+    },
+    "zh": {
+      "contribution": "冻结目标将格点计数表述为给多边形所有面作弱保序标号的计数，并询问按膨胀参数写出的计数多项式是否每个系数都非负。",
+      "credit": "Teemu Lundström 与 Leonardo Saud Maia Leite 在《冠形偏序集的序多胞体》中提出此问。序多项式与 Ehrhart 多项式的计数关系由 Richard P. Stanley 建立。TrureTuring 研究笔记给出了十三边形的书面反例。",
+      "motivation": "只含顶点和边的冠形偏序集所对应的序多胞体具有非负的 Ehrhart 系数。加入空面和整个多边形后，原问题考察这两个新增坐标对系数符号的影响。",
+      "statement": "对每个整数 $n\\ge 3$，凸 $n$ 边形的完整面格所对应的序多胞体是否 Ehrhart 非负？换言之，记其普通 Ehrhart 多项式为 $E_n(t)$，是否对所有 $n\\ge 3$ 和所有整数 $j\\ge 0$ 都有 $[t^j]E_n(t)\\ge 0$？",
+      "title": "多边形面格的序多胞体是否 Ehrhart 非负"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-090904-84B2-PolygonFaceLatticeEhrhartNonnegativity",
+  "review_scope": {
+    "boundary_cases": "Side count three, dilation zero, coefficient index zero and identically zero coefficients beyond the degree are all included. The endpoint incidences wrap from the last index to the first.",
+    "correspondence": {
+      "conclusion": "The affirmative assertion requires every ordinary Ehrhart coefficient to be at least zero. The single negative linear coefficient in the fixed research note answers the question in the negative.",
+      "correspondence": "Full face incidence becomes the finite cyclic endpoint comparisons and the bounds from the least and greatest faces. Weak labels and integer points correspond at every dilation, and the coefficient function reads the ordinary monomial coefficients.",
+      "definitions": "Read the order polytope definition on page four, the ordinal sum description of the full polygon face lattice on page thirty-two, and the Ehrhart counting identity on page twenty-four.",
+      "hypotheses": "The only geometric restriction is a convex polygon with an integer side count of at least three. The Lean polynomial premise specifies the unique ordinary Ehrhart polynomial through all natural dilations.",
+      "reviewer": "site-review-2vTLqdlIGqWg7qpcmlZwrA8M-BU4d3MpmQptshUTudM",
+      "scope": "This review covers the affirmative universal statement of Question Six dot Five. The same paper separately addresses face vectors and h-star polynomials and asks further questions about higher-dimensional face lattices.",
+      "source_statement": "Read Question Six dot Five on page thirty-three of arXiv version five. It asks about Ehrhart nonnegativity for the order polytope of the face lattice of every polygon with at least three sides."
+    },
+    "dependencies": "The review uses the definitions and Stanley counting correspondence recalled in the source, Ehrhart polynomiality for integral order polytopes, and the frozen Mathlib polynomial and finite-cardinality definitions.",
+    "domains": "Natural numbers represent side counts, dilations and coefficient indices. Each face label is an integer between zero and the dilation inclusive. The counting polynomial has rational coefficients.",
+    "nonvacuity": "For every admissible side count a convex polygon exists and the associated integral order polytope has a unique rational Ehrhart polynomial. Constant labels also witness a nonempty labeling subtype at every dilation.",
+    "preparer": "site-publication-b298c5aaea49df640fc41b44ef7ed42836c8a44f",
+    "reviewer": "site-review-2vTLqdlIGqWg7qpcmlZwrA8M-BU4d3MpmQptshUTudM",
+    "source_sha256": "6130e9100c5953619230f4731f4b24f211ecb3eee7ac3ab26f29c2cd2ba432d1",
+    "target_digest": "8fa1720d1a1b6a20f18aa275baf7d3e4664399d759ed6dd964bca91c17e1b246"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Teemu Lundström",
+      "Leonardo Saud Maia Leite"
+    ],
+    "locator": "Section Six, Question Six dot Four on page twenty-two in arXiv version one and on printed page twenty-two in the journal. In arXiv version five it is Question Six dot Five on page thirty-three.",
+    "path": "README.md",
+    "prior_credit": "Teemu Lundström and Leonardo Saud Maia Leite posed the question. The counting relation used here is Stanley’s theorem on order polytopes. The fixed TrureTuring research note gives a written counterexample using the linear coefficient for the thirteen-gon.",
+    "revision": "b298c5aaea49df640fc41b44ef7ed42836c8a44f",
+    "sha256": "6130e9100c5953619230f4731f4b24f211ecb3eee7ac3ab26f29c2cd2ba432d1"
+  },
+  "source_digest": "6130e9100c5953619230f4731f4b24f211ecb3eee7ac3ab26f29c2cd2ba432d1",
+  "sources": {
+    "README.md": {
+      "sha256": "6130e9100c5953619230f4731f4b24f211ecb3eee7ac3ab26f29c2cd2ba432d1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef PolygonFaceEhrhart.nextIndex {n : ℕ} (i : Fin n) : Fin n :=\n  ⟨(i.val + 1) % n, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n\nabbrev PolygonFaceEhrhart.Labeling (n t : ℕ) :=\n  Fin (t + 1) × Fin (t + 1) × (Fin n → Fin (t + 1)) × (Fin n → Fin (t + 1))\n\n/-- The four entries label the empty face, whole polygon, vertices, and edges. -/\ndef PolygonFaceEhrhart.IsWeakLabeling {n t : ℕ}\n    (labels : PolygonFaceEhrhart.Labeling n t) : Prop :=\n  let emptyFace := labels.1\n  let wholeFace := labels.2.1\n  let vertex := labels.2.2.1\n  let edge := labels.2.2.2\n  emptyFace ≤ wholeFace ∧\n    ∀ i : Fin n,\n      emptyFace ≤ vertex i ∧ vertex i ≤ edge i ∧\n        vertex (PolygonFaceEhrhart.nextIndex i) ≤ edge i ∧ edge i ≤ wholeFace\n\n/-- Integer points in the dilated order polytope are weak face labelings. -/\nnoncomputable def PolygonFaceEhrhart.latticePointCount (n t : ℕ) : ℕ :=\n  Nat.card {labels : PolygonFaceEhrhart.Labeling n t //\n    PolygonFaceEhrhart.IsWeakLabeling (n := n) (t := t) labels}\n\ndef PolygonFaceEhrhart.IsEhrhartPolynomial (n : ℕ) (p : Polynomial ℚ) : Prop :=\n  ∀ t : ℕ, p.eval (t : ℚ) = (PolygonFaceEhrhart.latticePointCount n t : ℚ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ p : Polynomial ℚ, PolygonFaceEhrhart.IsEhrhartPolynomial n p →\n    ∀ j : ℕ, 0 ≤ p.coeff j\n",
+    "state": "preparing",
+    "target_digest": "8fa1720d1a1b6a20f18aa275baf7d3e4664399d759ed6dd964bca91c17e1b246"
+  },
+  "target_id": "proposition"
+}
