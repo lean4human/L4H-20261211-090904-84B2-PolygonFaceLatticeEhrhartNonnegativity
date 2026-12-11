@@ -24,6 +24,30 @@
           "value": "本题考察加入最小面和最大面后，多边形面格的序多胞体的普通 Ehrhart 多项式系数是否仍然全部非负。"
         }
       },
+      "review": {
+        "boundary_cases": "Side count three, dilation zero, coefficient index zero and identically zero coefficients beyond the degree are all included. The endpoint incidences wrap from the last index to the first.",
+        "correspondence": {
+          "conclusion": "The affirmative assertion requires every ordinary Ehrhart coefficient to be at least zero. The single negative linear coefficient in the fixed research note answers the question in the negative.",
+          "correspondence": "Full face incidence becomes the finite cyclic endpoint comparisons and the bounds from the least and greatest faces. Weak labels and integer points correspond at every dilation, and the coefficient function reads the ordinary monomial coefficients.",
+          "definitions": "Read the order polytope definition on page four, the ordinal sum description of the full polygon face lattice on page thirty-two, and the Ehrhart counting identity on page twenty-four.",
+          "hypotheses": "The only geometric restriction is a convex polygon with an integer side count of at least three. The Lean polynomial premise specifies the unique ordinary Ehrhart polynomial through all natural dilations.",
+          "reviewer": "site-review-2vTLqdlIGqWg7qpcmlZwrA8M-BU4d3MpmQptshUTudM",
+          "scope": "This review covers the affirmative universal statement of Question Six dot Five. The same paper separately addresses face vectors and h-star polynomials and asks further questions about higher-dimensional face lattices.",
+          "source_statement": "Read Question Six dot Five on page thirty-three of arXiv version five. It asks about Ehrhart nonnegativity for the order polytope of the face lattice of every polygon with at least three sides."
+        },
+        "dependencies": "The review uses the definitions and Stanley counting correspondence recalled in the source, Ehrhart polynomiality for integral order polytopes, and the frozen Mathlib polynomial and finite-cardinality definitions.",
+        "domains": "Natural numbers represent side counts, dilations and coefficient indices. Each face label is an integer between zero and the dilation inclusive. The counting polynomial has rational coefficients.",
+        "evidence": {
+          "audit_sha256": "dab01a6fe269ea67c3dd0ad4b2c9398b2fce9a26d87ac6640c6210c70fe967af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6a640a72cf0a42f5515eaa4e8dfb4535be8eeef833649490987c575f3639df2"
+        },
+        "nonvacuity": "For every admissible side count a convex polygon exists and the associated integral order polytope has a unique rational Ehrhart polynomial. Constant labels also witness a nonempty labeling subtype at every dilation.",
+        "preparer": "site-publication-b298c5aaea49df640fc41b44ef7ed42836c8a44f",
+        "reviewer": "site-review-2vTLqdlIGqWg7qpcmlZwrA8M-BU4d3MpmQptshUTudM",
+        "source_sha256": "6130e9100c5953619230f4731f4b24f211ecb3eee7ac3ab26f29c2cd2ba432d1",
+        "target_digest": "8fa1720d1a1b6a20f18aa275baf7d3e4664399d759ed6dd964bca91c17e1b246"
+      },
       "source": {
         "authors": [
           "Teemu Lundström",
@@ -35,7 +59,7 @@
         "revision": "b298c5aaea49df640fc41b44ef7ed42836c8a44f",
         "sha256": "6130e9100c5953619230f4731f4b24f211ecb3eee7ac3ab26f29c2cd2ba432d1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8fa1720d1a1b6a20f18aa275baf7d3e4664399d759ed6dd964bca91c17e1b246"
     }
   }
