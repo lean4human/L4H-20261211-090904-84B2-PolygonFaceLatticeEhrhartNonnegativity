@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-090904-84B2-PolygonFaceLatticeEhrhartNonnegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, does the order polytope of the full face lattice of a convex $n$-gon have a nonnegative Ehrhart polynomial? Equivalently, writing $E_n(t)$ for its ordinary Ehrhart polynomial, is $[t^j]E_n(t)\\ge 0$ for every $n\\ge 3$ and every integer $j\\ge 0$?",
+          "title": "Ehrhart Nonnegativity for Order Polytopes of Polygon Face Lattices",
+          "value": "The question asks how adding the least and greatest faces of a polygon affects the signs of the ordinary Ehrhart coefficients of its order polytope."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，凸 $n$ 边形的完整面格所对应的序多胞体是否 Ehrhart 非负？换言之，记其普通 Ehrhart 多项式为 $E_n(t)$，是否对所有 $n\\ge 3$ 和所有整数 $j\\ge 0$ 都有 $[t^j]E_n(t)\\ge 0$？",
+          "title": "多边形面格的序多胞体是否 Ehrhart 非负",
+          "value": "本题考察加入最小面和最大面后，多边形面格的序多胞体的普通 Ehrhart 多项式系数是否仍然全部非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Teemu Lundström",
+          "Leonardo Saud Maia Leite"
+        ],
+        "locator": "Section Six, Question Six dot Four on page twenty-two in arXiv version one and on printed page twenty-two in the journal. In arXiv version five it is Question Six dot Five on page thirty-three.",
+        "path": "README.md",
+        "prior_credit": "Teemu Lundström and Leonardo Saud Maia Leite posed the question. The counting relation used here is Stanley’s theorem on order polytopes. The fixed TrureTuring research note gives a written counterexample using the linear coefficient for the thirteen-gon.",
+        "revision": "b298c5aaea49df640fc41b44ef7ed42836c8a44f",
+        "sha256": "6130e9100c5953619230f4731f4b24f211ecb3eee7ac3ab26f29c2cd2ba432d1"
+      },
+      "state": "preparing",
+      "target_digest": "8fa1720d1a1b6a20f18aa275baf7d3e4664399d759ed6dd964bca91c17e1b246"
+    }
+  }
 }
